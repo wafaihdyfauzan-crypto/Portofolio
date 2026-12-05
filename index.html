@@ -157,11 +157,17 @@ header.top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backd
 footer{padding-bottom:0}
 .lunar{margin-top:56px;height:clamp(230px,32vw,340px);line-height:0;overflow:hidden}
 .lunar svg{display:block;width:100%;height:100%}
+.lang{margin-left:18px;font:600 13px var(--body);letter-spacing:.08em;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.lang:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+@media (max-width:640px){.lang{margin-left:0;padding:5px 10px;font-size:12px}}
+.stage,.badge{touch-action:pan-y}
+.badge{-webkit-touch-callout:none;-webkit-user-select:none}
+.badge img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><canvas class="stars"></canvas></div>
-<header class="top"><div class="wrap"><b>Wafa Ihdy Fauzan</b><nav><a href="#">Beranda</a><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a><a href="#pengalaman">Pengalaman</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Wafa Ihdy Fauzan</b><nav><a href="#">Beranda</a><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 
 <main>
 <div class="wrap">
@@ -333,6 +339,24 @@ function fr(tm){cx.clearRect(0,0,Wd,Hd);var sy=scrollY;
   if(sh){var tx=sh.x-sh.vx*7,ty=sh.y-sh.vy*7,g=cx.createLinearGradient(sh.x,sh.y,tx,ty);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g;cx.lineWidth=1.8;cx.beginPath();cx.moveTo(sh.x,sh.y);cx.lineTo(tx,ty);cx.stroke();sh.x+=sh.vx;sh.y+=sh.vy;sh.l++;if(sh.l>70||sh.x<-80)sh=null}
   requestAnimationFrame(fr)}}
 rs();fr(0);addEventListener('resize',function(){if(innerWidth!==Wd){rs();if(reduce)fr(0)}});
+})();
+</script>
+<script>
+(function(){
+var T={"Beranda": "Home", "Karya": "Projects", "Tentang": "About", "Pengalaman": "Experience", "Kontak": "Contact", "Mahasiswa Sistem Informasi dengan pengalaman di gudang, produksi, dan quality control. Saya membuat simulasi web dan menulis artikel.": "Information Systems student with experience in warehousing, production, and quality control. I build web simulations and write articles.", "Lihat karya": "View my projects", "Mahasiswa Sistem Informasi": "Information Systems Student", "Karya saya": "My projects", "Web simulasi PPIC": "PPIC simulation website", "Produksi, BOM, MRP, dan monitoring stok untuk studi kasus. Dibuat dengan HTML, CSS, dan JavaScript; datanya fiktif.": "Production, BOM, MRP, and stock monitoring for a case study. Built with HTML, CSS, and JavaScript; all data is fictional.", "Digitalisasi lantai produksi": "Shop-floor digitalization", "Artikel Kompasiana: kunci efisiensi industri manufaktur Tangerang.": "Kompasiana article: the key to efficiency in Tangerang’s manufacturing industry.", "Cikande berduka": "Cikande in mourning", "Artikel Kompasiana: keselamatan pekerja jangan kembali terlupakan.": "Kompasiana article: worker safety must not be forgotten again.", "Yang saya kerjakan": "What I do", "Simulasi web": "Web simulation", "Model interaktif yang bisa langsung dicoba": "Interactive models you can try right away", "Pengembangan web": "Web development", "HTML, CSS, dan JavaScript": "HTML, CSS, and JavaScript", "Penulisan artikel": "Article writing", "Topik Industri dan Manufaktur": "Industry and manufacturing topics", "Artikel": "Articles", "Tentang Saya": "About Me", "Saya mahasiswa Sistem Informasi di Universitas Pamulang. Sejak 2020 saya bekerja di dunia manufaktur dan logistik, dari gudang sampai quality control, sehingga saya paham kebutuhan lantai produksi yang sebenarnya.": "I am an Information Systems student at Pamulang University. Since 2020 I have worked in manufacturing and logistics, from the warehouse to quality control, so I understand what the production floor really needs.", "Pengalaman itu saya terjemahkan menjadi simulasi berbasis web dan artikel yang menjelaskan topik industri dengan bahasa yang mudah diikuti.": "I turn that experience into web-based simulations and articles that explain industry topics in plain, easy-to-follow language.", "Hubungi saya": "Contact me", "Pengalaman kerja": "Work experience", "2024 – sekarang": "2024 – present", "Staff Gudang": "Warehouse Staff"},A={"Foto Wafa Ihdy Fauzan": "Photo of Wafa Ihdy Fauzan", "Tangkapan layar web simulasi PPIC": "Screenshot of the PPIC simulation website", "Tangkapan layar artikel Digitalisasi Lantai Produksi": "Screenshot of the article on shop-floor digitalization", "Tangkapan layar artikel Cikande Berduka": "Screenshot of the Cikande article", "Badge nama yang bisa ditarik": "Draggable name badge"};
+var tw=[],at=[],lang='id',btn=document.getElementById('lang');
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;var k=n.nodeValue.trim();if(k&&Object.prototype.hasOwnProperty.call(T,k))tw.push({n:n,id:n.nodeValue,en:n.nodeValue.replace(k,T[k])})}
+document.querySelectorAll('[alt],[aria-label]').forEach(function(el){if(el===btn)return;['alt','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(!v)return;var m=v.match(/^Buka web (.+)$/);if(m)at.push({el:el,a:a,id:v,en:'Open '+m[1]+' website'});else if(A[v])at.push({el:el,a:a,id:v,en:A[v]})})});
+var tid=document.title;
+function set(l){lang=l;var en=l==='en';
+ tw.forEach(function(o){o.n.nodeValue=en?o.en:o.id});
+ at.forEach(function(o){o.el.setAttribute(o.a,en?o.en:o.id)});
+ document.documentElement.lang=l;document.title=en?tid.replace('Portofolio','Portfolio'):tid;
+ btn.textContent=en?'ID':'EN';btn.setAttribute('aria-label',en?'Ganti ke Bahasa Indonesia':'Switch to English');
+ try{localStorage.setItem('lang',l)}catch(e){}}
+btn.addEventListener('click',function(){set(lang==='id'?'en':'id')});
+try{if(localStorage.getItem('lang')==='en')set('en')}catch(e){}
 })();
 </script>
 </body>
